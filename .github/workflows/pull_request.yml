@@ -1,0 +1,59 @@
+name: Process new plugins
+
+on: [pull_request]
+
+jobs:
+  process:
+    name: Process new plugins
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout extensions
+        uses: actions/checkout@v3
+      - name: Checkout dist
+        uses: actions/checkout@v3
+        with:
+          repository: placecharity/dist
+          path: dist
+          ref: main
+          token: ${{ secrets.DIST_TOKEN }}
+          persist-credentials: true
+      - name: Checkout runner
+        uses: actions/checkout@v3
+        with:
+          repository: placecharity/framework-plugins-runner
+          path: runner
+          ref: main
+        
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Build runner Docker image
+        run: |
+          cd ${{ github.workspace }}/runner
+          docker build -t placecharity/framework-plugins-runner:latest .
+          cd ${{ github.workspace }}
+
+      - name: Run runner
+        env:
+          PLUGIN_MANIFESTS_PATH: ${{ github.workspace }}/plugins
+          PLUGIN_DIST_PATH: ${{ github.workspace }}/dist/plugins
+          PLUGIN_RUNNER_PATH: ${{ github.workspace }}/runner
+          PLUGIN_WORK_PATH: ${{ github.workspace }}/work
+        run: |
+          cd $EXT_RUNNER_PATH
+          bun run runner
+          cd ${{ github.workspace }}
+
+      - name: Upload changed plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: ${{ github.workspace }}/work/changed/*
+
+      - name: Write state
+        continue-on-error: true
+        run: cat ${{ github.workspace }}/work/state.md >> $GITHUB_STEP_SUMMARY
+        shell: bash

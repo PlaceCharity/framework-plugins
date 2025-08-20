@@ -1,0 +1,6 @@
+{
+  "repo": "https://github.com/PlaceCharity/CharityExamplePlugin.git",
+  "commit": "08501c3d710495d9eb4c41461e12709e4c46dcaa",
+  "scripts": ["build"],
+  "artifactDir": "dist/"
+}
