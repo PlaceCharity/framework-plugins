@@ -7,7 +7,7 @@ jobs:
     name: Process new plugins
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout extensions
+      - name: Checkout plugins
         uses: actions/checkout@v3
       - name: Checkout dist
         uses: actions/checkout@v3
@@ -43,7 +43,7 @@ jobs:
           PLUGIN_RUNNER_PATH: ${{ github.workspace }}/runner
           PLUGIN_WORK_PATH: ${{ github.workspace }}/work
         run: |
-          cd $EXT_RUNNER_PATH
+          cd $PLUGIN_RUNNER_PATH
           bun run runner
           cd ${{ github.workspace }}
 

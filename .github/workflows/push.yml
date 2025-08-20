@@ -46,7 +46,7 @@ jobs:
           PLUGIN_RUNNER_PATH: ${{ github.workspace }}/runner
           PLUGIN_WORK_PATH: ${{ github.workspace }}/work
         run: |
-          cd $EXT_RUNNER_PATH
+          cd $PLUGIN_RUNNER_PATH
           bun run runner
           cd ${{ github.workspace }}
 
