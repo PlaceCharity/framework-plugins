@@ -42,7 +42,7 @@ jobs:
       - name: Run runner
         env:
           PLUGIN_MANIFESTS_PATH: ${{ github.workspace }}/plugins
-          PLUGIN_DIST_PATH: ${{ github.workspace }}/dist/plugins
+          PLUGIN_DIST_PATH: ${{ github.workspace }}/dist
           PLUGIN_RUNNER_PATH: ${{ github.workspace }}/runner
           PLUGIN_WORK_PATH: ${{ github.workspace }}/work
         run: |
